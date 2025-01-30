@@ -24,4 +24,5 @@ Since this is deployed on EC2, you'll need to connect via SSH to the EC2 instanc
 # Administration
 Configured as 
 * Stop/start/status: `sudo systemctl {stop|start|status} gstream.service`
+
 Note: Environment variables are stored in the .env file, which is provided for deployment by the GitHub Action Workflow.
