@@ -15,6 +15,7 @@ IAMU, Digitization
 Runs on EC2 primarily because the underlying API calls regularly take more than 30 seconds, making the application unsuitable for most serverless deployment.
 * CI/CD: Continuous delivery via release-driven GitHub Actions workflow (see Actions tab); currently no continuous integration
 * Dependencies: Managed by Dependabot
+* Relies on parameters fetched from AWS Parameter Store.
 
 # Monitoring
 Since this is deployed on EC2, you'll need to connect via SSH to the EC2 instance. Nginx is the web server proxying to the Nuxt application.
@@ -25,4 +26,4 @@ Since this is deployed on EC2, you'll need to connect via SSH to the EC2 instanc
 Configured as 
 * Stop/start/status: `sudo systemctl {stop|start|status} gstream.service`
 
-Note: Environment variables are stored in the .env file, which is provided for deployment by the GitHub Action Workflow.
+Note: Environment variables are stored in the .env file, which is provided for deployment by the GitHub Action Workflow. The workflow gets its secrets from the GitHub secrets store for the code repository (Settings->Secrets and variables->Actions).
